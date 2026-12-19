@@ -4,20 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
   <title>محاكي طبلون السيارات</title>
-  <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#070b12" />
   <style>
     :root {
-      --bg: #060910;
-      --panel: #0c121d;
-      --panel2: #111927;
-      --line: #223047;
-      --text: #eef4ff;
-      --muted: #8fa3bf;
-      --cyan: #22d3ee;
-      --amber: #f59e0b;
-      --green: #10b981;
-      --red: #ef4444;
+      --bg: #060910; --panel: #0c121d; --panel2: #111927; --line: #223047;
+      --text: #eef4ff; --muted: #8fa3bf; --cyan: #22d3ee; --amber: #f59e0b;
+      --green: #10b981; --red: #ef4444;
     }
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     body {
@@ -26,18 +18,11 @@
       display: flex; justify-content: center; padding: 10px;
     }
     .dash {
-      width: 100%; max-width: 520px; background: var(--panel);
-      border: 1px solid var(--line); border-radius: 22px; padding: 12px;
-      display: flex; flex-direction: column; gap: 10px;
-      box-shadow: 0 24px 60px rgba(0,0,0,.65);
+      width: 100%; max-width: 520px; background: var(--panel); border: 1px solid var(--line);
+      border-radius: 22px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
     }
-    .card {
-      background: var(--panel2); border: 1px solid var(--line);
-      border-radius: 16px; padding: 10px;
-    }
-    .car-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
+    .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 16px; padding: 10px; }
+    .car-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .car-btn {
       background: #132033; border: 1px solid #334866; color: var(--text);
       border-radius: 12px; padding: 9px 12px; font-weight: 800; font-size: 13px; cursor: pointer;
@@ -46,10 +31,7 @@
     .car-name { font-weight: 900; font-size: 16px; display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
     .badge { background: #1d4ed8; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 6px; }
     .car-sub { font-size: 11px; color: var(--muted); direction: ltr; }
-
-    .toggles {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; direction: ltr;
-    }
+    .toggles { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; direction: ltr; }
     .tog {
       background: #0b111c; border: 1px solid #26354d; color: var(--muted);
       border-radius: 12px; height: 44px; font-weight: 800; font-size: 11px;
@@ -57,29 +39,22 @@
     }
     .tog.on { border-color: var(--amber); color: #fde68a; background: rgba(245,158,11,.14); }
     .tog.on.cyan { border-color: var(--cyan); color: #a5f3fc; background: rgba(34,211,238,.14); }
-
     .cluster {
       display: grid; grid-template-columns: 54px 1fr 54px; gap: 6px; align-items: center;
-      background: #070b13; border: 1px solid #1d2a3d; border-radius: 16px; padding: 10px 6px;
-      direction: ltr;
+      background: #070b13; border: 1px solid #1d2a3d; border-radius: 16px; padding: 10px 6px; direction: ltr;
     }
     .mini-gauge { text-align: center; }
     .mini-gauge svg { width: 52px; height: 74px; }
     .mini-lbl { font-size: 10px; color: var(--muted); font-weight: 700; }
-
     .main-gauges { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4px; align-items: center; }
     .dial { position: relative; width: 100%; max-width: 175px; margin: auto; }
     .dial svg { width: 100%; height: auto; display: block; }
-    .dial-val {
-      position: absolute; inset: auto 0 18%; text-align: center;
-      font-weight: 900; font-size: 20px; color: var(--text);
-    }
+    .dial-val { position: absolute; inset: auto 0 18%; text-align: center; font-weight: 900; font-size: 20px; }
     .dial-sub { font-size: 10px; color: var(--muted); display: block; }
     .lamps { display: flex; flex-direction: column; gap: 3px; font-size: 9px; font-weight: 800; text-align: center; color: #334155; }
     .lamps .lit-r { color: var(--red); }
     .lamps .lit-a { color: var(--amber); }
     .lamps .lit-g { color: var(--green); }
-
     .mid-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10px; }
     .gear-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; }
     .gear-big { font-size: 30px; font-weight: 900; color: var(--cyan); direction: ltr; }
@@ -97,24 +72,15 @@
     .gbtn.active.r { color: #fb7185; border-color: #f43f5e; background: rgba(244,63,94,.15); }
     .gbtn.active.n { color: #e2e8f0; border-color: #94a3b8; background: rgba(148,163,184,.18); }
     .gbtn.active.d, .gbtn.active.s { color: #67e8f9; border-color: var(--cyan); background: rgba(34,211,238,.16); }
-
-    .ign-box {
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      border-color: rgba(16,185,129,.45); box-shadow: inset 0 0 22px rgba(16,185,129,.08);
-    }
+    .ign-box { display: flex; flex-direction: column; align-items: center; justify-content: space-between; border-color: rgba(16,185,129,.45); }
     .ign-labels { width: 100%; display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--muted); direction: ltr; }
     .ign-labels .active { color: var(--green); }
     .knob {
       width: 82px; height: 82px; border-radius: 50%; background: #0a101a;
-      border: 3px solid var(--green); display: flex; align-items: center; justify-content: center;
-      cursor: pointer; margin: 6px 0; transition: transform .15s;
+      border: 3px solid var(--green); display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .knob-bar { width: 8px; height: 34px; border-radius: 99px; background: #cbd5e1; transform: translateY(-10px); }
-    .start-pill {
-      background: rgba(16,185,129,.18); border: 1px solid var(--green); color: #6ee7b7;
-      border-radius: 999px; padding: 3px 14px; font-size: 11px; font-weight: 900;
-    }
-
+    .start-pill { background: rgba(16,185,129,.18); border: 1px solid var(--green); color: #6ee7b7; border-radius: 999px; padding: 3px 14px; font-size: 11px; font-weight: 900; }
     .bot-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10px; direction: ltr; }
     .pedals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .pedal-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
@@ -124,29 +90,20 @@
     .pedal-track {
       position: relative; width: 100%; height: 195px; border-radius: 12px;
       background: repeating-linear-gradient(to top, #172235 0 6px, #0a101a 6px 12px);
-      border: 1px solid #26364f; overflow: hidden; touch-action: none; cursor: ns-resize;
+      border: 1px solid #26364f; overflow: hidden; touch-action: none;
     }
-    .pedal-fill {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 0%;
-      background: linear-gradient(to top, rgba(34,211,238,.45), rgba(34,211,238,.12));
-    }
+    .pedal-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0%; background: linear-gradient(to top, rgba(34,211,238,.45), rgba(34,211,238,.12)); }
     .pedal-fill.b { background: linear-gradient(to top, rgba(244,63,94,.45), rgba(244,63,94,.12)); }
     .pedal-fill.c { background: linear-gradient(to top, rgba(148,163,184,.35), rgba(148,163,184,.1)); }
     .pedal-pct { font-size: 16px; font-weight: 900; }
-
     .wheel-wrap { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; }
     .wheel-box { position: relative; width: 140px; height: 140px; touch-action: none; }
     .wheel-svg { width: 100%; height: 100%; transition: transform .05s linear; }
     .steer-deg { font-size: 18px; font-weight: 900; color: var(--cyan); }
-    .horn-btn {
-      width: 100%; background: #101929; border: 1px solid #334866; color: var(--text);
-      border-radius: 12px; padding: 10px; font-weight: 800; font-size: 13px; cursor: pointer;
-    }
-
+    .horn-btn { width: 100%; background: #101929; border: 1px solid #334866; color: var(--text); border-radius: 12px; padding: 10px; font-weight: 800; font-size: 13px; cursor: pointer; }
     .status-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: #080d16; border: 1px solid #1f2d42; border-radius: 14px;
-      padding: 8px 12px; font-size: 12px; font-weight: 800; direction: ltr;
+      background: #080d16; border: 1px solid #1f2d42; border-radius: 14px; padding: 8px 12px; font-size: 12px; font-weight: 800; direction: ltr;
     }
     .pills { display: flex; gap: 6px; }
     .pill { padding: 4px 10px; border-radius: 999px; border: 1px solid #10b981; color: #6ee7b7; background: rgba(16,185,129,.12); font-size: 11px; }
@@ -187,7 +144,6 @@
         <div class="dial">
           <svg viewBox="0 0 180 155">
             <path d="M24 128 A72 72 0 1 1 156 128" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
-            <path id="spdArc" d="M24 128 A72 72 0 1 1 156 128" fill="none" stroke="#22d3ee" stroke-width="4" stroke-dasharray="6 10" opacity=".55"/>
             <g id="spdNeedle" transform="rotate(-125 90 92)">
               <line x1="90" y1="98" x2="90" y2="26" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
               <circle cx="90" cy="92" r="8" fill="#0f172a" stroke="#e2e8f0" stroke-width="2.5"/>
@@ -244,12 +200,8 @@
       </div>
 
       <div class="card ign-box">
-        <div class="ign-labels">
-          <span>LOCK</span><span>ACC</span><span id="onLbl" class="active">ON</span>
-        </div>
-        <button class="knob" id="ignBtn" type="button">
-          <div class="knob-bar" id="knobBar"></div>
-        </button>
+        <div class="ign-labels"><span>LOCK</span><span>ACC</span><span class="active">ON</span></div>
+        <button class="knob" id="ignBtn" type="button"><div class="knob-bar" id="knobBar"></div></button>
         <div class="start-pill" id="ignState">START</div>
       </div>
     </div>
@@ -299,71 +251,99 @@
 
   <script>
     const CARS = [
-      { name: 'نيسان باترول VTC', sub: '4.8L I6 • TB48DE', badge: 'GT', mult: 1.0, baseHz: 26 },
-      { name: 'سوبرا 2JZ رياضي', sub: '3.0L I6 • Twin Turbo', badge: 'R', mult: 1.25, baseHz: 32 },
-      { name: 'لاندكروزر V8', sub: '5.7L V8 • 3UR-FE', badge: '4X4', mult: 1.12, baseHz: 24 }
+      { name: 'نيسان باترول VTC', sub: '4.8L I6 • TB48DE', badge: 'GT', mult: 1.0, fireHz: 32 },
+      { name: 'سوبرا 2JZ رياضي', sub: '3.0L I6 • Twin Turbo', badge: 'R', mult: 1.25, fireHz: 42 },
+      { name: 'لاندكروزر V8', sub: '5.7L V8 • 3UR-FE', badge: '4X4', mult: 1.12, fireHz: 28 }
     ];
     const GEARS = ['P', 'R', 'N', 'D', 'S'];
     const RATIOS = { P: 0, R: -2.8, N: 0, D: 2.1, S: 2.9 };
 
-    let carIdx = 0, gearIdx = 2, autoMode = true, engineOn = false, soundOn = true, beltOn = false, popOn = false;
-    let rpm = 0, speed = 0, fuel = 0.72, steer = 0;
+    let carIdx = 0, gearIdx = 2, autoMode = true, engineOn = false, soundOn = true, beltOn = false;
+    let rpm = 0, speed = 0, fuel = 0.72, steer = 0, prevRpm = 0;
     const pedals = { clutch: 0, brake: 0, accel: 0 };
 
-    let ctx = null, osc = null, filter = null, gain = null;
-    function ensureAudio() {
-      if (!ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        ctx = new AC();
-        filter = ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 180;
-        filter.Q.value = 3.2;
+    const $ = (id) => document.getElementById(id);
 
-        gain = ctx.createGain();
-        gain.gain.value = 0.0001;
+    let actx = null, pulseOsc = null, pulseGain = null, rumbleFilter = null, rumbleGain = null, noiseSrc = null;
+    function initEngineAudio() {
+      if (actx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = new AC();
 
-        osc = ctx.createOscillator();
-        osc.type = 'sawtooth';
-        osc.frequency.value = 35;
+      rumbleFilter = actx.createBiquadFilter();
+      rumbleFilter.type = 'lowpass';
+      rumbleFilter.frequency.value = 130;
+      rumbleFilter.Q.value = 2.6;
 
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
+      rumbleGain = actx.createGain();
+      rumbleGain.gain.value = 0.0001;
+
+      const bufLen = actx.sampleRate * 2;
+      const buf = actx.createBuffer(1, bufLen, actx.sampleRate);
+      const data = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < bufLen; i++) {
+        const w = Math.random() * 2 - 1;
+        data[i] = last = (last + 0.08 * w) / 1.08;
       }
-      if (ctx.state === 'suspended') ctx.resume();
+      noiseSrc = actx.createBufferSource();
+      noiseSrc.buffer = buf;
+      noiseSrc.loop = true;
+      noiseSrc.connect(rumbleFilter);
+      rumbleFilter.connect(rumbleGain);
+      rumbleGain.connect(actx.destination);
+      noiseSrc.start();
+
+      pulseOsc = actx.createOscillator();
+      pulseOsc.type = 'triangle';
+      pulseOsc.frequency.value = 32;
+      const pulseFilter = actx.createBiquadFilter();
+      pulseFilter.type = 'lowpass';
+      pulseFilter.frequency.value = 190;
+      pulseGain = actx.createGain();
+      pulseGain.gain.value = 0.0001;
+      pulseOsc.connect(pulseFilter);
+      pulseFilter.connect(pulseGain);
+      pulseGain.connect(actx.destination);
+      pulseOsc.start();
+    }
+
+    function unlockAudio() {
+      initEngineAudio();
+      if (actx && actx.state === 'suspended') actx.resume();
     }
 
     function playHorn() {
-      ensureAudio();
-      if (!ctx || !soundOn) return;
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = 'triangle';
-      o.frequency.value = 390;
-      g.gain.value = 0.14;
-      o.connect(g); g.connect(ctx.destination);
-      o.start();
-      o.stop(ctx.currentTime + 0.28);
+      unlockAudio();
+      if (!actx || !soundOn) return;
+      const t = actx.currentTime;
+      [390, 490].forEach((hz) => {
+        const o = actx.createOscillator();
+        const g = actx.createGain();
+        o.type = 'triangle';
+        o.frequency.value = hz;
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.11, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t); o.stop(t + 0.34);
+      });
     }
 
     function playPop() {
-      if (!ctx || !soundOn || !popOn) return;
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
+      if (!actx || !soundOn || !$('popBtn').classList.contains('on')) return;
+      const t = actx.currentTime;
+      const o = actx.createOscillator();
+      const g = actx.createGain();
       o.type = 'square';
-      o.frequency.setValueAtTime(160, ctx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(42, ctx.currentTime + 0.09);
-      g.gain.setValueAtTime(0.12, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
-      o.connect(g); g.connect(ctx.destination);
-      o.start();
-      o.stop(ctx.currentTime + 0.11);
+      o.frequency.setValueAtTime(140, t);
+      o.frequency.exponentialRampToValueAtTime(38, t + 0.08);
+      g.gain.setValueAtTime(0.1, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t); o.stop(t + 0.1);
     }
-
-    const $ = (id) => document.getElementById(id);
 
     $('carBtn').onclick = () => {
       carIdx = (carIdx + 1) % CARS.length;
@@ -372,12 +352,10 @@
       $('carSub').textContent = c.sub;
       $('carBadge').textContent = c.badge;
     };
-
     $('modeBtn').onclick = () => {
       autoMode = !autoMode;
       $('modeBtn').textContent = autoMode ? 'أوتوماتيك (Auto) ⇄' : 'عادي (Manual) ⇄';
     };
-
     document.querySelectorAll('.gbtn').forEach((btn) => {
       btn.onclick = () => {
         gearIdx = GEARS.indexOf(btn.dataset.g);
@@ -386,17 +364,15 @@
         $('botGear').textContent = btn.dataset.g;
       };
     });
-
     $('ignBtn').onclick = () => {
-      ensureAudio();
+      unlockAudio();
       engineOn = !engineOn;
       $('ignState').textContent = engineOn ? 'RUNNING' : 'START';
       $('knobBar').style.transform = engineOn ? 'translateY(-10px) rotate(35deg)' : 'translateY(-10px)';
       $('chkLamp').classList.toggle('lit-a', engineOn);
     };
-
     $('sndBtn').onclick = () => { soundOn = !soundOn; $('sndBtn').classList.toggle('on', soundOn); };
-    $('popBtn').onclick = () => { popOn = !popOn; $('popBtn').classList.toggle('on', popOn); };
+    $('popBtn').onclick = () => $('popBtn').classList.toggle('on');
     $('hazBtn').onclick = () => $('hazBtn').classList.toggle('on');
     $('beamBtn').onclick = () => {
       const on = $('beamBtn').classList.toggle('on');
@@ -417,7 +393,6 @@
       $('beltBtn').classList.toggle('warn', !beltOn);
       $('beltLamp').classList.toggle('lit-r', !beltOn);
     };
-
     $('hornBtn').onpointerdown = playHorn;
 
     document.querySelectorAll('.pedal-track').forEach((track) => {
@@ -425,14 +400,6 @@
       const fill = $(key[0] + 'Fill');
       const pctEl = $(key[0] + 'Pct');
       const setP = (e) => {
-        ensureAudio();
+        unlockAudio();
         const r = track.getBoundingClientRect();
-        const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
-        const p = Math.max(0, Math.min(100, Math.round((1 - y / r.height) * 100)));
-        pedals[key] = p;
-        fill.style.height = p + '%';
-        pctEl.textContent = p + '%';
-      };
-      const clearP = () => { pedals[key] = 0; fill.style.height = '0%'; pctEl.textContent = '0%'; };
-      track.addEventListener('pointerdown', (e) => { e.preventDefault(); track.setPointerCapture(e.pointerId); setP(e); });
-      track.addEventListener('pointermove', (e) => { if (e.button
+        const y = (e.touches ? e.touches[0].clientY : e.client
