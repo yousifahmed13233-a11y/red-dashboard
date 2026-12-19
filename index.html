@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <title>محاكي طبلون السياره</title>
+  <title>محاكي طبلون السيارة</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
@@ -11,107 +11,194 @@
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; background: #070b14; color: #f8fafc;
+      margin: 0; min-height: 100dvh; background: #070b14; color: #f8fafc;
       font-family: system-ui, -apple-system, sans-serif;
-      display: flex; justify-content: center; align-items: center; min-height: 100vh;
+      display: flex; justify-content: center; align-items: center; padding: 14px;
     }
     .app {
-      width: 100%; max-width: 480px; padding: 14px;
-      background: #0d1424; border: 1px solid #1e293b; border-radius: 22px;
-      box-shadow: 0 20px 50px rgba(0,0,0,.6);
+      width: 100%; max-width: 480px; background: #0d1424;
+      border: 1px solid #1e293b; border-radius: 18px; padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45);
     }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .title { font-weight: 800; font-size: 16px; }
     select, button {
-      background: #162036; color: #f8fafc; border: 1px solid #2b3b5e;
-      border-radius: 10px; padding: 8px 12px; font-weight: 700; cursor: pointer;
+      background: #162036; color: #f8fafc; border: 1px solid #334155;
+      border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 13px;
     }
-    .gauges {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-      background: #070b14; border-radius: 16px; padding: 12px; border: 1px solid #1e293b;
-    }
-    .box { text-align: center; padding: 10px; border-radius: 12px; background: #10192d; }
-    .val { font-size: 34px; font-weight: 900; color: #22d3ee; }
+    button.on { background: #16a34a; border-color: #22c55e; color: #fff; }
+    .gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .box { background: #080d18; border: 1px solid #1e293b; border-radius: 14px; padding: 16px 10px; text-align: center; }
+    .num { font-size: 38px; font-weight: 900; line-height: 1.05; }
     .rpm { color: #f59e0b; }
-    .lbl { font-size: 12px; color: #94a3b8; }
-    .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .spd { color: #38bdf8; }
+    .lbl { font-size: 12px; color: #94a3b8; margin-top: 6px; }
+    .gears { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 12px; direction: ltr; }
+    .gear { padding: 10px 0; text-align: center; }
+    .gear.active { background: #f59e0b; color: #090d16; border-color: #fbbf24; }
+    .pedals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; direction: ltr; }
     .pedal {
-      height: 120px; border-radius: 14px; display: flex; flex-direction: column;
-      justify-content: space-between; align-items: center; padding: 10px;
-      font-weight: 800; border: 1px solid #334155; background: #111b30; touch-action: none;
+      background: #080d18; border: 1px solid #1e293b; border-radius: 14px;
+      padding: 14px 8px; text-align: center; touch-action: none;
     }
-    .pedal.active { background: #0e7490; border-color: #22d3ee; }
-    .row { display: flex; gap: 8px; margin-top: 10px; justify-content: center; flex-wrap: wrap; }
-    .gear.active { background: #d97706; border-color: #fbbf24; color: #090d16; }
+    .pedal-val { font-size: 24px; font-weight: 900; margin-top: 8px; }
+    .note { margin-top: 12px; font-size: 12px; color: #94a3b8; text-align: center; }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="top">
-      <div class="title">محاكي طبلون السياره</div>
-      <select id="carSelect">
-        <option value="1.0">باترول VTC</option>
-        <option value="1.25">سوبرا MK4</option>
-        <option value="1.35">بورش GT3</option>
-        <option value="1.3">هيلكات SRT</option>
-      </select>
-      <button id="pwrBtn">تشغيل</button>
+      <div class="title">محاكي طبلون السيارة</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <select id="carSelect">
+          <option value="1" selected>باترول VTC</option>
+          <option value="1.25">رياضي</option>
+          <option value="1.15">تيربو</option>
+        </select>
+        <button id="pwrBtn" type="button">تشغيل</button>
+      </div>
     </div>
+
     <div class="gauges">
-      <div class="box"><div class="val" id="spd">0</div><div class="lbl">KM/H</div></div>
-      <div class="box"><div class="val rpm" id="rpm">0</div><div class="lbl">RPM</div></div>
+      <div class="box"><div id="rpmEl" class="num rpm">0</div><div class="lbl">RPM</div></div>
+      <div class="box"><div id="spdEl" class="num spd">0</div><div class="lbl">KM/H</div></div>
     </div>
-    <div class="row" id="gears">
-      <button class="gear" data-g="0">N</button>
-      <button class="gear active" data-g="1">1</button>
-      <button class="gear" data-g="2">2</button>
-      <button class="gear" data-g="3">3</button>
-      <button class="gear" data-g="4">4</button>
-      <button class="gear" data-g="5">5</button>
+
+    <div class="gears" id="gears">
+      <button type="button" class="gear active" data-g="0">N</button>
+      <button type="button" class="gear" data-g="1">1</button>
+      <button type="button" class="gear" data-g="2">2</button>
+      <button type="button" class="gear" data-g="3">3</button>
+      <button type="button" class="gear" data-g="4">4</button>
+      <button type="button" class="gear" data-g="5">5</button>
     </div>
-    <div class="controls" dir="ltr">
-      <div class="pedal" id="clutch"><span>CLUTCH</span><span id="cVal">0%</span></div>
-      <div class="pedal" id="brake"><span>BRAKE</span><span id="bVal">0%</span></div>
-      <div class="pedal" id="accel"><span>ACCEL</span><span id="aVal">0%</span></div>
+
+    <div class="pedals">
+      <div class="pedal" id="clutchPad"><div class="lbl">CLUTCH</div><div class="pedal-val" id="cVal">0%</div></div>
+      <div class="pedal" id="brakePad"><div class="lbl">BRAKE</div><div class="pedal-val" id="bVal">0%</div></div>
+      <div class="pedal" id="accelPad"><div class="lbl">ACCEL</div><div class="pedal-val" id="aVal">0%</div></div>
     </div>
+    <div class="note" id="note">اضغط تشغيل واسحب على ACCEL وارفع صوت الوسائط</div>
   </div>
+
   <script>
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
-    let on = true, gear = 1, speed = 0, rpm = 850;
-    let pedals = { clutch: 0, brake: 0, accel: 0 };
-    const ratios = [0, 3.6, 2.2, 1.55, 1.15, 0.88];
-    const spdEl = document.getElementById('spd'), rpmEl = document.getElementById('rpm');
-    const pwrBtn = document.getElementById('pwrBtn'), carSelect = document.getElementById('carSelect');
-    pwrBtn.onclick = () => { on = !on; pwrBtn.textContent = on ? 'إطفاء' : 'تشغيل'; if (!on) { speed = 0; rpm = 0; } };
-    document.querySelectorAll('.gear').forEach(b => b.onclick = () => {
-      document.querySelectorAll('.gear').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); gear = Number(b.dataset.g);
+    const ratios = { 0: 0, 1: 3.6, 2: 2.2, 3: 1.5, 4: 1.1, 5: 0.85 };
+    const pedals = { clutch: 0, brake: 0, accel: 0 };
+    let on = false, gear = 0, rpm = 0, speed = 0;
+
+    const carSelect = document.getElementById('carSelect');
+    const pwrBtn = document.getElementById('pwrBtn');
+    const rpmEl = document.getElementById('rpmEl');
+    const spdEl = document.getElementById('spdEl');
+    const note = document.getElementById('note');
+
+    let audioCtx = null, osc = null, sub = null, gain = null, filter = null;
+    function initSound() {
+      if (audioCtx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 260;
+
+      gain = audioCtx.createGain();
+      gain.gain.value = 0.0001;
+
+      osc = audioCtx.createOscillator();
+      osc.type = 'sawtooth';
+      osc.frequency.value = 55;
+
+      sub = audioCtx.createOscillator();
+      sub.type = 'triangle';
+      sub.frequency.value = 110;
+
+      osc.connect(filter);
+      sub.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      sub.start();
+    }
+
+    function updateSound() {
+      if (!audioCtx || !osc || !sub || !gain || !filter) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const mult = Number(carSelect.value) || 1;
+      const baseFreq = Math.max(42, (rpm / 1000) * 32 * mult);
+      const t = audioCtx.currentTime;
+      osc.frequency.setTargetAtTime(baseFreq, t, 0.05);
+      sub.frequency.setTargetAtTime(baseFreq * 2.01, t, 0.05);
+      filter.frequency.setTargetAtTime(200 + rpm * 0.14 + pedals.accel * 4, t, 0.06);
+      const targetGain = on ? (0.07 + (pedals.accel / 100) * 0.14) : 0.0001;
+      gain.gain.setTargetAtTime(targetGain, t, 0.06);
+    }
+
+    pwrBtn.addEventListener('click', () => {
+      initSound();
+      on = !on;
+      pwrBtn.classList.toggle('on', on);
+      pwrBtn.textContent = on ? 'إطفاء' : 'تشغيل';
+      note.textContent = on ? 'المحرك شغال' : 'المحرك مطفأ';
+      updateSound();
     });
-    ['clutch', 'brake', 'accel'].forEach(id => {
-      const el = document.getElementById(id);
-      const setP = (v) => { pedals[id] = v; el.classList.toggle('active', v > 0); };
-      el.addEventListener('pointerdown', (e) => { e.preventDefault(); setP(100); });
-      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => el.addEventListener(ev, () => setP(0)));
+
+    document.querySelectorAll('.gear').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        gear = Number(btn.dataset.g);
+        document.querySelectorAll('.gear').forEach((b) => b.classList.toggle('active', b === btn));
+      });
     });
+
+    function bindPedal(el, key, valId) {
+      const valEl = document.getElementById(valId);
+      const setVal = (e) => {
+        initSound();
+        const r = el.getBoundingClientRect();
+        const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+        const pct = Math.max(0, Math.min(100, Math.round((1 - y / r.height) * 100)));
+        pedals[key] = pct;
+        valEl.textContent = pct + '%';
+      };
+      const reset = () => { pedals[key] = 0; valEl.textContent = '0%'; };
+      el.addEventListener('pointerdown', (e) => { e.preventDefault(); el.setPointerCapture(e.pointerId); setVal(e); });
+      el.addEventListener('pointermove', (e) => { if (e.buttons || e.pressure) setVal(e); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => el.addEventListener(ev, reset));
+    }
+
+    bindPedal(document.getElementById('clutchPad'), 'clutch', 'cVal');
+    bindPedal(document.getElementById('brakePad'), 'brake', 'bVal');
+    bindPedal(document.getElementById('accelPad'), 'accel', 'aVal');
+
     setInterval(() => {
-      const mult = Number(carSelect.value);
+      const mult = Number(carSelect.value) || 1;
       if (on) {
         if (gear > 0 && pedals.clutch < 50) {
-          speed += (pedals.accel * 0.014 * mult - pedals.brake * 0.024 - 0.004 * speed);
+          speed += (pedals.accel * 0.014 * mult - pedals.brake * 0.024 - 0.08);
           speed = Math.max(0, Math.min(320, speed));
-          rpm = Math.min(8200, Math.max(850, 900 + speed * ratios[gear] * 14 + pedals.accel * 18));
+          const targetRpm = Math.min(8200, Math.max(850, 900 + speed * ratios[gear] * 14 + pedals.accel * 32));
+          rpm += (targetRpm - rpm) * 0.14;
         } else {
           speed = Math.max(0, speed - (0.18 + pedals.brake * 0.025));
-          const targetRpm = pedals.accel > 0 ? 7400 : 850;
-          rpm += (targetRpm - rpm) * (pedals.accel > 0 ? 0.16 : 0.045);
+          const targetRpm = pedals.accel > 0 ? (900 + pedals.accel * 62) : 850;
+          rpm += (targetRpm - rpm) * (pedals.accel > 0 ? 0.16 : 0.05);
         }
+      } else {
+        speed = Math.max(0, speed - 1.5);
+        rpm = Math.max(0, rpm - 220);
       }
+
       spdEl.textContent = Math.round(speed);
       rpmEl.textContent = Math.round(rpm);
       document.getElementById('cVal').textContent = pedals.clutch + '%';
       document.getElementById('bVal').textContent = pedals.brake + '%';
       document.getElementById('aVal').textContent = pedals.accel + '%';
+      updateSound();
     }, 30);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
   </script>
 </body>
 </html>
