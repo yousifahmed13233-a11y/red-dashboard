@@ -92,55 +92,28 @@
     const spdEl = document.getElementById('spdEl');
     const note = document.getElementById('note');
 
-    let audioCtx = null, osc = null, sub = null, gain = null, filter = null;
-    function initSound() {
-      if (audioCtx) return;
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      audioCtx = new AC();
-      filter = audioCtx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.value = 260;
-
-      gain = audioCtx.createGain();
-      gain.gain.value = 0.0001;
-
-      osc = audioCtx.createOscillator();
-      osc.type = 'sawtooth';
-      osc.frequency.value = 55;
-
-      sub = audioCtx.createOscillator();
-      sub.type = 'triangle';
-      sub.frequency.value = 110;
-
-      osc.connect(filter);
-      sub.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      sub.start();
-    }
-
-    function updateSound() {
-      if (!audioCtx || !osc || !sub || !gain || !filter) return;
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const mult = Number(carSelect.value) || 1;
-      const baseFreq = Math.max(42, (rpm / 1000) * 32 * mult);
-      const t = audioCtx.currentTime;
-      osc.frequency.setTargetAtTime(baseFreq, t, 0.05);
-      sub.frequency.setTargetAtTime(baseFreq * 2.01, t, 0.05);
-      filter.frequency.setTargetAtTime(200 + rpm * 0.14 + pedals.accel * 4, t, 0.06);
-      const targetGain = on ? (0.07 + (pedals.accel / 100) * 0.14) : 0.0001;
-      gain.gain.setTargetAtTime(targetGain, t, 0.06);
+    function ensureSound() {
+      if (!window._a) {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        window._a = new C();
+        window._o = window._a.createOscillator();
+        window._g = window._a.createGain();
+        window._o.type = 'sawtooth';
+        window._g.gain.value = 0.0001;
+        window._o.connect(window._g);
+        window._g.connect(window._a.destination);
+        window._o.start();
+      }
+      if (window._a.state === 'suspended') window._a.resume();
     }
 
     pwrBtn.addEventListener('click', () => {
-      initSound();
+      ensureSound();
       on = !on;
       pwrBtn.classList.toggle('on', on);
       pwrBtn.textContent = on ? 'إطفاء' : 'تشغيل';
       note.textContent = on ? 'المحرك شغال' : 'المحرك مطفأ';
-      updateSound();
     });
 
     document.querySelectorAll('.gear').forEach((btn) => {
@@ -153,7 +126,7 @@
     function bindPedal(el, key, valId) {
       const valEl = document.getElementById(valId);
       const setVal = (e) => {
-        initSound();
+        ensureSound();
         const r = el.getBoundingClientRect();
         const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
         const pct = Math.max(0, Math.min(100, Math.round((1 - y / r.height) * 100)));
@@ -193,7 +166,11 @@
       document.getElementById('cVal').textContent = pedals.clutch + '%';
       document.getElementById('bVal').textContent = pedals.brake + '%';
       document.getElementById('aVal').textContent = pedals.accel + '%';
-      updateSound();
+
+      if (window._o && window._a) {
+        window._o.frequency.setTargetAtTime(Math.max(45, rpm * 0.045), window._a.currentTime, 0.05);
+        window._g.gain.setTargetAtTime(on ? 0.07 : 0.0001, window._a.currentTime, 0.06);
+      }
     }, 30);
 
     if ('serviceWorker' in navigator) {
